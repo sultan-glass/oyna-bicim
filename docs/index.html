@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ftd3NQ860jP7qy0ZvIe7iCOWC+ceGlZJrQjDnWgQksw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oyna Biçim</title>
 <meta name="description" content="Программа для зеркальных мастерских: рисунок панно, раскрой стекла и зеркал, чертёж для монтажа, карта резов для мастера. 30 дней бесплатно.">
@@ -69,6 +71,7 @@ footer{background:#0b0d0f;border-top:1px solid var(--line);color:var(--soft);fon
 </main>
 <footer><div class="in"><span data-t="foot"></span><span>Oyna Biçim 1.2.23</span></div></footer>
 <script>
+if(top!==self){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}}
 {
 // ссылка на Telegram-канал заказов, без @
 const CONTACT={tg:'oyna_bicim'};
