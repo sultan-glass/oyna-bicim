@@ -37,7 +37,11 @@
 
 ## Заказать ключ и задать вопрос
 
-Напишите в сообщения Telegram-канала **[t.me/oyna_bicim](https://t.me/oyna_bicim)**. Для ключа пришлите код компьютера: в программе кнопка «Купить Pro».
+Напишите в сообщения Telegram-канала **[t.me/oyna_bicim](https://t.me/oyna_bicim?direct)**. Эту переписку видим только вы и мы. Для ключа пришлите код компьютера: в программе кнопка «Купить Pro».
+
+## Отзывы, предложения и ошибки
+
+Напишите, что понравилось, чего не хватает и какая вышла ошибка: **[в комментариях Telegram](https://t.me/oyna_bicim/17)** или **[здесь, на GitHub](https://github.com/sultan-glass/oyna-bicim/issues/new/choose)**. Эти сообщения видят все, поэтому ключ, код компьютера и телефоны клиентов в них не пишите.
 
 ---
 
@@ -55,4 +59,6 @@ Oyna va közgu kesadigan ustaxonalar uçun dastur. Ölçamlarni yoki panno naqş
 
 Windowsning kök oynasi çiqsa, «Подробнее», keyin «Выполнить в любом случае» ni bosing. Buyurtmalar öz kompyuteringizda saqlanadi.
 
-Kalit oliş va savollar uçun Telegram-kanal xabarlariga yozing: **[t.me/oyna_bicim](https://t.me/oyna_bicim)**.
+Kalit oliş va savollar uçun Telegram-kanal xabarlariga yozing: **[t.me/oyna_bicim](https://t.me/oyna_bicim?direct)**. Bu yozişmani faqat siz va biz köramiz.
+
+Fikr, taklif va xatolar: **[Telegram izohlarida](https://t.me/oyna_bicim/17)** yoki **[GitHubda](https://github.com/sultan-glass/oyna-bicim/issues/new/choose)**. Ularni hamma köradi.
