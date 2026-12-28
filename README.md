@@ -43,9 +43,9 @@
 
 ## Özbekça
 
-Oyna va közgu kesadigan ustaxonalar uçun dastur. Ölçamlarni yoki panno naqşini yozasiz, dastur detallarni varaqlarga joylaydi, çiqindini hisoblaydi va ustaxona uçun hammasini çop etadi.
+Oyna va közgu kesadigan ustaxonalar uçun dastur. Ölçamlarni yoki panno naqşini yozasiz, dastur detallarni varaqlarga joylaydi, çiqindini hisoblaydi va ustaxonaga kerakli hammasini çop etadi.
 
-**[Örnatuvçini yuklab oliş, 9 MB](https://github.com/sultan-glass/oyna-bicim/releases/latest/download/oyna-bicim-setup.exe)** · Windows 10 va 11 · 30 kun bepul
+**[Örnatiş faylini yuklab oliş, 9 MB](https://github.com/sultan-glass/oyna-bicim/releases/latest/download/oyna-bicim-setup.exe)** · Windows 10 va 11 · 30 kun bepul
 
 - **Közgudan panno.** 13 xil naqş. Devor ölçamini yozasiz, detallarni dastur özi hisoblaydi.
 - **Biçiş.** Törtburçak, doira, arka, trapetsiya va boşqa şakllar. Dumaloq tomon va ötkir burçaklarda sindiriş uçun zaxira qoladi.
@@ -53,6 +53,6 @@ Oyna va közgu kesadigan ustaxonalar uçun dastur. Ölçamlarni yoki panno naqş
 - **Ustaxona.** Katta ekranda keyingi kesiş yirik körsatiladi.
 - **Çop etiş.** Biçiş kartasi, panno çizmasi, mijoz blanki, yorliqlar.
 
-Windows kök oynasi çiqsa, «Подробнее», keyin «Выполнить в любом случае» ni bosing. Buyurtmalar öz kompyuteringizda saqlanadi.
+Windowsning kök oynasi çiqsa, «Подробнее», keyin «Выполнить в любом случае» ni bosing. Buyurtmalar öz kompyuteringizda saqlanadi.
 
 Kalit oliş va savollar uçun Telegram-kanal xabarlariga yozing: **[t.me/oyna_bicim](https://t.me/oyna_bicim)**.
