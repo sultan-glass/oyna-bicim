@@ -35,6 +35,10 @@
 
 Через 30 дней для новых расчётов нужен ключ. Старые заказы открываются и печатаются без него.
 
+## Заказать ключ и задать вопрос
+
+Напишите в сообщения Telegram-канала **[t.me/oyna_bicim](https://t.me/oyna_bicim)**. Для ключа пришлите код компьютера: в программе кнопка «Купить Pro».
+
 ---
 
 ## Özbekça
@@ -50,3 +54,5 @@ Oyna va közgu kesadigan ustaxonalar uçun dastur. Ölçamlarni yoki panno naqş
 - **Çop etiş.** Biçiş kartasi, panno çizmasi, mijoz blanki, yorliqlar.
 
 Windows kök oynasi çiqsa, «Подробнее», keyin «Выполнить в любом случае» ni bosing. Buyurtmalar öz kompyuteringizda saqlanadi.
+
+Kalit oliş va savollar uçun Telegram-kanal xabarlariga yozing: **[t.me/oyna_bicim](https://t.me/oyna_bicim)**.
