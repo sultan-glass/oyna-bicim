@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyna Biçim</title>
+<meta name="description" content="Программа для зеркальных мастерских: рисунок панно, раскрой стекла и зеркал, чертёж для монтажа, карта резов для мастера. 30 дней бесплатно.">
+<meta property="og:title" content="Oyna Biçim — раскрой стекла и зеркал"><meta property="og:description" content="Панно из зеркал, раскрой по листам, чертёж для монтажа. 30 дней бесплатно."><meta property="og:image" content="https://sultan-glass.github.io/oyna-bicim/img/og.png">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111417;--up:#1a1e23;--line:#323940;--ink:#eef2f5;--soft:#a9b5bf;--sky:#8ccbf7;--felt:#dfe5e9;--cut:#ff6a2b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+h1,h2{font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(33px,4.3vw,52px)}h2{font-size:clamp(28px,3.3vw,42px)}h3{font-size:20px;font-weight:600;line-height:1.3}
+.band{padding:clamp(48px,6.5vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.sub{color:var(--soft);max-width:38em;margin-top:16px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}header .in{display:flex;align-items:center;gap:28px;height:72px}
+.logo{margin-right:auto}.logo img{height:46px;width:auto}nav{display:flex;gap:26px}nav a{text-decoration:none;font-size:16px;color:var(--soft)}nav a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--up);border:1px solid var(--line);border-radius:9px;padding:3px}.lang button{font:inherit;font-size:15px;border:0;background:none;color:var(--soft);min-width:48px;height:38px;border-radius:6px;cursor:pointer}.lang [aria-pressed=true]{background:#434b53;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:10px;font-weight:600;text-decoration:none}.main{background:var(--sky);color:#0c1a26}.main:hover{background:#b3ddfb}.ghost{border:1px solid #5a656f}.ghost:hover{background:var(--up)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.note{color:var(--soft);font-size:15px;margin-top:14px}
+/* стена с панно */
+.hero{padding:0 max(5vw,16px);background:linear-gradient(90deg,var(--bg) 34%,#2a3037 78%,#22272d)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,6vw,90px);align-items:center;padding-block:clamp(32px,4vw,56px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#cfd8df;margin-top:20px;max-width:32em}
+.wall{margin:auto;width:min(100%,400px)}.wall img{width:100%;aspect-ratio:435/694;object-fit:cover;border-radius:3px;box-shadow:0 2px 0 #fff3 inset,18px 26px 50px #0009,4px 6px 10px #0007}
+.wall figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:18px;font-size:16px}.wall figcaption span{color:var(--soft)}
+.picks{background:#171b1f;border-block:1px solid var(--line);padding:22px max(5vw,16px)}.picks p{color:var(--soft);margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px}.row button{aspect-ratio:5/7;border:0;border-radius:6px;padding:0;cursor:pointer;background:url(img/thumbs.webp) 0 0/1300% 100%;opacity:.72;transition:opacity .15s,transform .15s}.row button:hover{opacity:1;transform:translateY(-3px)}.row [aria-pressed=true]{opacity:1;outline:3px solid var(--sky);outline-offset:3px}
+/* стол резки: сукно и край с линейкой */
+.felt{background:var(--felt);color:#14191e;position:relative}.felt .sub{color:#46525c}.felt::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:repeating-linear-gradient(90deg,#5d6a75 0 1px,transparent 1px 100px) 0 0/100% 22px no-repeat,repeating-linear-gradient(90deg,#8c98a2 0 1px,transparent 1px 20px) 0 0/100% 11px no-repeat,#c3ccd3}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0b131b55,0 0 0 1px #0b131b30;margin-top:36px;background:#15181c}.wide{overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}.facts p{margin-top:8px;color:#46525c}
+.two{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,72px);align-items:center}.two .shot{margin:0;box-shadow:0 0 0 1px var(--line)}.two+.two{margin-top:clamp(48px,6vw,88px)}.two.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}.two.flip figure{order:-1}
+.sheets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}.sheets img{border-radius:2px;box-shadow:0 12px 30px #0b131b30;background:#fff;width:100%}.sheets figcaption{margin-top:14px;font-weight:600;line-height:1.35}
+.more{columns:3 260px;column-gap:44px;margin-top:30px}.more li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
+.start{background:#1b2a37}.start .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}.start .sub{color:#c3d3e0}.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:18px 0;border-bottom:1px solid #3a4f61}.steps li::before{content:counter(s);font-size:28px;line-height:1.05;color:var(--sky)}.steps p{color:#c3d3e0;margin-top:4px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:18px 0}details p,details li{color:var(--soft);max-width:46em}details p{padding-bottom:18px}.warn{border:1px solid #3a4f61;border-radius:10px;padding:0 18px;margin-top:24px}.warn summary{font-size:16px;padding:14px 0}.warn p,.warn li{font-size:15.5px;color:#c3d3e0}.warn ol{list-style:decimal;padding:0 0 14px 22px}.warn li{margin-bottom:6px}
+.faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:40px}.safe{display:grid;gap:14px}.safe li{padding-left:30px;position:relative}.safe li::before{content:"";position:absolute;left:3px;top:6px;width:14px;height:8px;border:solid var(--sky);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.buy{background:#0b0d0f}.buy .two{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+footer{background:#0b0d0f;border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:26px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:900px){nav{display:none}.hero{background:linear-gradient(180deg,var(--bg) 40%,#2a3037)}.hero .in,.two:nth-child(n),.start .in,.faq,.buy .two{grid-template-columns:minmax(0,1fr)}.two.flip figure{order:0}.wall{width:min(78%,340px)}.facts{grid-template-columns:minmax(0,1fr);gap:22px}.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{gap:12px}
+.row{grid-template-columns:repeat(13,76px);overflow-x:auto;padding:6px 4px 10px;margin:0 -4px}.shot.wide img{width:860px;max-width:none}}
+@media(max-width:460px){.go .btn{width:100%}.logo img{height:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="#top"><img src="img/logo.svg" width="74" height="46" alt="Oyna Biçim"></a>
+<nav><a href="#cut" data-t="n1"></a><a href="#print" data-t="n2"></a><a href="#start" data-t="n3"></a><a href="#buy" data-t="n4"></a></nav>
+<div class="lang"><button type="button" data-l="ru">Рус</button><button type="button" data-l="uz">Özb</button></div></div></header>
+<main id="top">
+<section class="hero"><div class="in"><div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p><div class="go"><a class="btn main" href="https://github.com/sultan-glass/oyna-bicim/releases/latest/download/oyna-bicim-setup.exe" download data-t="get"></a><a class="btn ghost" href="#buy" data-t="ask"></a></div><p class="note" data-t="sys"></p></div>
+<figure class="wall"><img id="big" src="img/k12.webp" width="870" height="1388" alt=""><figcaption><strong id="kn"></strong><span id="kc"></span></figcaption></figure></div></section>
+<section class="picks"><div class="in"><p data-t="pick"></p><div class="row" id="row"></div></div></section>
+<section class="band felt" id="cut"><div class="in"><h2 data-t="cH"></h2><p class="sub" data-t="cP"></p><div class="shot wide" tabindex="0"><img data-i="map" width="1770" height="1408" data-alt="cH"></div><div class="facts" id="facts"></div></div></section>
+<section class="band"><div class="in"><div class="two"><div><h2 data-t="sH"></h2><p class="sub" data-t="sP"></p></div><figure class="shot"><img data-i="shop" width="1800" height="1012" loading="lazy" data-alt="sH"></figure></div>
+<div class="two flip"><div><h2 data-t="gH"></h2><p class="sub" data-t="gP"></p></div><figure class="shot"><img data-i="program" width="1770" height="1408" loading="lazy" data-alt="gH"></figure></div></div></section>
+<section class="band felt" id="print"><div class="in"><h2 data-t="dH"></h2><p class="sub" data-t="dP"></p><div class="sheets" id="sheets"></div></div></section>
+<section class="band"><div class="in"><h2 data-t="mH"></h2><ul class="more" id="more"></ul></div></section>
+<section class="band start" id="start"><div class="in"><div><h2 data-t="tH"></h2><p class="sub" data-t="tP"></p><div class="go"><a class="btn main" href="https://github.com/sultan-glass/oyna-bicim/releases/latest/download/oyna-bicim-setup.exe" download data-t="get"></a></div>
+<details class="warn"><summary data-t="wH"></summary><p data-t="wT"></p><ol id="warn"></ol><p data-t="wE"></p></details></div><ol class="steps" id="steps"></ol></div></section>
+<section class="band buy" id="buy"><div class="in two"><div><h2 data-t="bH"></h2><p class="sub" data-t="bP"></p><div class="go" id="contact"></div></div><ul class="safe" id="safe"></ul></div></section>
+<section class="band" id="faq"><div class="in faq"><h2 data-t="fH"></h2><div id="qa"></div></div></section>
+</main>
+<footer><div class="in"><span data-t="foot"></span><span>Oyna Biçim 1.2.23</span></div></footer>
+<script>
+{
+// ссылка на Telegram-канал заказов, без @
+const CONTACT={tg:'oyna_bicim'};
+const N=[71,84,38,101,40,42,71,143,24,82,126,210,88];
+const T={ru:{n1:'Раскрой',n2:'Печать',n3:'Скачать',n4:'Заказать',
+h1:'Панно на стене и раскрой к нему в одной программе',lead:'Выберите рисунок и впишите размер стены. Oyna Biçim сама разделит панно на детали, разложит их по листам и напечатает чертёж для монтажа. Обычное стекло и зеркала тоже считает.',
+get:'Скачать, 30 дней бесплатно',ask:'Заказать программу',sys:'Windows 10 и 11. Русский и узбекский язык. Интернет для работы не нужен.',
+pick:'Выберите рисунок. Все картинки нарисовала сама программа.',kinds:['Ромбы','Соты','Пики с ромбами','Плетёнка','Квадраты','Кирпичи','Капли','Ёлочка','Планки','Звёзды','Плетёные соты','Звезда из ромбов','Овальные лепестки'],cnt:n=>`Стена 2400 × 1500 мм, деталей: ${n}`,
+cH:'Детали сразу лежат на столе резки',cP:'Лепестки панно разложены по листу зеркала. Рядом с каждой деталью видна заготовка с запасом, чтобы её можно было отломить.',
+facts:[['Большой остаток','Программа собирает свободное место в один крупный кусок. Его удобно убрать на склад и пустить в следующий заказ.'],['Запас на отлом','У круглых сторон 100 мм, у острых углов 50 мм. Размер можно изменить под свою мастерскую.'],['Карта правится мышкой','Деталь можно взять, повернуть и положить в другое место. Цифры пересчитаются сами.']],
+sH:'Мастер видит только следующий рез',sP:'На большом экране в цехе крупно написано, сколько отмерить и от какого края. Отрезал, нажал кнопку, и программа показывает следующий шаг. Отметки сохраняются до завтра.',
+gH:'Круг, арка, трапеция, скос',gP:'Девять форм стекла, отверстия, закалка и обработка кромки. Видно, сколько листов уйдёт, какой будет отход и сколько весит заказ.',
+dH:'Всё нужное печатается на обычной бумаге',dP:'Чертёж с размерами для тех, кто клеит зеркала, бланк для клиента и наклейки на детали.',sheets:[['mount0','Чертёж панно с высотами'],['mount1','Рисунок каждой детали'],['blank','Бланк заказа с ценой'],['labels','Наклейки на детали']],
+mH:'Ещё в программе',more:['Автосохранение: после отключения света заказ откроется на том же месте','Журнал сохранений, любую запись можно вернуть','Клиент, телефон и примечание в заказе','Стеклопакеты по формуле, например 4‑16Ar‑4И','Разное стекло в одном заказе','Учёт целых листов и остатков на складе','Детали из Excel и текстовых файлов','Карта в PDF, Excel и DXF','Разбитое стекло сразу в новый заказ','Стекло с рисунком не поворачивается','Общая база для нескольких компьютеров','Тёмный и светлый вид, звуки можно выключить'],
+tH:'Попробуйте на своём заказе',tP:'30 дней работают все функции, платить ничего не нужно.',steps:[['Скачайте файл','Один установщик, 9 МБ.'],['Установите','Откройте файл и нажмите «Установить». Пароль администратора не нужен.'],['Впишите свой заказ','Размеры деталей или стена для панно, потом кнопка «Расчёт».'],['Понравилось: закажите ключ','Нажмите в программе «Купить Pro» и отправьте нам код компьютера.']],
+wH:'Браузер предупреждает о файле? Что нажать',wT:'Программа новая, и у неё пока нет платной цифровой подписи. Поэтому браузер пишет, что файл скачивают редко.',warn:['В «Загрузках» наведите мышку на файл, нажмите «…» и выберите «Сохранить».','В окне с предупреждением нажмите стрелку рядом с «Удалить» и выберите, что файл надо сохранить. Если стрелки нет, сначала нажмите «Показать больше».','Откройте файл. Если появится синее окно Windows: «Подробнее», затем «Выполнить в любом случае».'],wE:'Делайте так только с файлом с этого сайта. Если антивирус пишет, что нашёл вирус, не открывайте файл и напишите нам.',
+bH:'Заказать программу',bP:'Напишите нам в Telegram. Подскажем цену, поможем с первым заказом и пришлём ключ. Ключ бывает на срок от 1 месяца до 2 лет.',write:'Открыть Telegram',soon:'Ссылка на Telegram скоро появится здесь.',
+safe:['Платить заранее не нужно: сначала 30 дней бесплатно.','Мы никогда не просим код из SMS, срок карты и три цифры сзади.','Заказы хранятся на вашем компьютере, программа их никуда не отправляет.','Когда бесплатный срок закончится, старые заказы можно открывать и печатать без ключа.'],
+fH:'Частые вопросы',qa:[['Что будет через 30 дней?','Все заказы останутся, их можно открывать и печатать. Для новых расчётов понадобится ключ. Скачивать программу заново не надо.'],['Можно перенести программу на другой компьютер?','Да. Создайте архив базы в меню «Архив» и восстановите его на новом компьютере. Ключ работает на одном компьютере, за новым напишите нам.'],['Нужен мощный компьютер?','Нет, хватит обычного офисного с Windows 10 или 11.'],['Как приходят обновления?','В программе есть кнопка «Обновить». База и заказы при этом остаются на месте.']],foot:'Программа для раскроя стекла и зеркал'},
+uz:{n1:'Biçiş',n2:'Çop etiş',n3:'Yuklab oliş',n4:'Buyurtma',
+h1:'Devordagi panno va uning biçişi bitta dasturda',lead:'Naqşni tanlang va devor ölçamini yozing. Oyna Biçim pannoni özi detallarga böladi, varaqlarga joylaydi va örnatiş uçun çizma çop etadi. Oddiy oyna va közgularni ham hisoblaydi.',
+get:'Yuklab oliş, 30 kun bepul',ask:'Dasturga buyurtma beriş',sys:'Windows 10 va 11. Rus va özbek tillari. Işlaş uçun internet kerak emas.',
+pick:'Naqşni tanlang. Barça rasmlarni dasturning özi çizgan.',kinds:['Romblar','Asalari uyasi','Uçli va romblar','Toqima','Kvadratlar','Ğiştlar','Tomçilar','Arça','Plankalar','Yulduzlar','Töqma uyalar','Romblardan yulduz','Oval yaproqlar'],cnt:n=>`Devor 2400 × 1500 mm, detallar: ${n}`,
+cH:'Detallar darrov kesiş stolida yotadi',cP:'Panno yaproqlari közgu varağiga joylangan. Har bir detal atrofida sindirib oliş uçun zaxirali bölak körinadi.',
+facts:[['Katta qoldiq','Dastur böş joyni bitta yirik bölakka yiğadi. Uni omborga olib qöyib, keyingi buyurtmaga işlatiş oson.'],['Sindiriş uçun zaxira','Dumaloq tomonlarda 100 mm, ötkir burçaklarda 50 mm. Ölçamni öz ustaxonangizga moslab özgartirasiz.'],['Karta siçqonça bilan tuzatiladi','Detalni oliş, buriş va boşqa joyga qöyiş mumkin. Raqamlar özi qayta hisoblanadi.']],
+sH:'Usta faqat keyingi kesişni köradi',sP:'Ustaxonadagi katta ekranda qança ölçaş va qaysi çetdan ölçaş yirik yozilgan. Kesdi, tugmani bosdi, dastur keyingi qadamni körsatadi. Belgilar ertagaça saqlanadi.',
+gH:'Doira, arka, trapetsiya, qiyalik',gP:'Oynaning töqqiz şakli, teşiklar, toblaş va qirra işlovi. Neçta varaq ketişi, qança çiqindi çiqişi va buyurtma oğirligi körinadi.',
+dH:'Kerakli hamma narsa oddiy qoğozga çop etiladi',dP:'Közgu yopiştiradigan ustalar uçun ölçamli çizma, mijoz uçun blank va detallarga yorliqlar.',sheets:[['mount0','Panno çizmasi, balandliklar bilan'],['mount1','Har bir detalning çizmasi'],['blank','Narxi yozilgan buyurtma blanki'],['labels','Detallarga yorliqlar']],
+mH:'Dasturda yana bor',more:['Avtosaqlaş: çiroq öçsa ham buyurtma öşa joyidan oçiladi','Saqlaşlar jurnali, istalgan yozuvni qaytariş mumkin','Buyurtmada mijoz, telefon va izoh','Formula böyiça steklopaketlar, masalan 4‑16Ar‑4I','Bitta buyurtmada har xil oyna','Ombordagi butun varaqlar va qoldiqlar hisobi','Detallarni Excel va matn faylidan oliş','Karta PDF, Excel va DXF faylida','Singan oyna darrov yangi buyurtmaga','Naqşli oyna burilmaydi','Bir neçta kompyuter uçun umumiy baza','Yoruğ va qoronği köriniş, tovuşlarni öçiriş mumkin'],
+tH:'Öz buyurtmangizda sinab köring',tP:'30 kun barça funksiyalar işlaydi, tölov kerak emas.',steps:[['Faylni yuklab oling','Bitta örnatuvçi, 9 MB.'],['Örnating','Faylni oçing va «Örnatiş» tugmasini bosing. Administrator paroli kerak emas.'],['Buyurtmangizni yozing','Detallar ölçami yoki panno uçun devor, keyin «Hisoblaş» tugmasi.'],['Yoqsa, kalitga buyurtma bering','Dasturda «Pro sotib oliş» tugmasini bosing va kompyuter kodini bizga yuboring.']],
+wH:'Brauzer fayl haqida ogohlantiryaptimi? Nimani bosiş kerak',wT:'Dastur yangi va hozirça pullik raqamli imzosi yöq. Şuning uçun brauzer fayl kam yuklab olinişini yozadi.',warn:['«Загрузки» oynasida siçqonçani fayl ustiga olib boring, «…» ni bosing va «Сохранить» ni tanlang.','Ogohlantiriş oynasida «Удалить» yonidagi strelkani bosing va faylni saqlaşni tanlang. Strelka bölmasa, avval «Показать больше» ni bosing.','Faylni oçing. Windows kök oynasi çiqsa: «Подробнее», keyin «Выполнить в любом случае».'],wE:'Faqat şu saytdan olingan fayl bilan şunday qiling. Antivirus virus topdim deb yozsa, faylni oçmang va bizga yozing.',
+bH:'Dasturga buyurtma beriş',bP:'Bizga Telegramda yozing. Narxini aytamiz, birinçi buyurtmada yordam beramiz va kalitni yuboramiz. Kalit muddati 1 oydan 2 yilgaça.',write:'Telegramni oçiş',soon:'Telegram havolasi tez orada şu yerda böladi.',
+safe:['Oldindan tölaş şart emas: avval 30 kun bepul.','Biz heç qaçon SMS kodi, karta muddati va orqasidagi uçta raqamni söramaymiz.','Buyurtmalar öz kompyuteringizda saqlanadi, dastur ularni heç qayerga yubormaydi.','Bepul muddat tugasa ham, eski buyurtmalarni kalitsiz oçiş va çop etiş mumkin.'],
+fH:'Köp söraladigan savollar',qa:[['30 kundan keyin nima böladi?','Barça buyurtmalar qoladi, ularni oçiş va çop etiş mumkin. Yangi hisob uçun kalit kerak böladi. Dasturni qayta yuklaş şart emas.'],['Dasturni boşqa kompyuterga ötkazsa böladimi?','Ha. «Arxiv» menyusida baza arxivini yarating va uni yangi kompyuterda tiklang. Kalit bitta kompyuterda işlaydi, yangisi uçun bizga yozing.'],['Kuçli kompyuter kerakmi?','Yöq, Windows 10 yoki 11 bilan oddiy ofis kompyuteri yetadi.'],['Yangilanişlar qanday keladi?','Dasturda «Yangilaş» tugmasi bor. Baza va buyurtmalar joyida qoladi.']],foot:'Oyna va közgu biçiş dasturi'}};
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);let L='ru',K=12;
+$('#row').innerHTML=N.map((n,k)=>`<button type="button" data-k="${k}" style="background-position:${k/12*100}% 0"></button>`).join('');
+const show=k=>{K=k;const t=T[L];$('#big').src=`img/k${k}.webp`;$('#big').alt=$('#kn').textContent=t.kinds[k];$('#kc').textContent=t.cnt(N[k]);all('#row button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===k);b.setAttribute('aria-label',t.kinds[i]);b.title=t.kinds[i]})};
+all('#row button').forEach(b=>b.onclick=()=>show(+b.dataset.k));
+const set=l=>{L=l;const t=T[l],u=l==='uz'?'-uz':'';document.documentElement.lang=l;all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);all('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);all('[data-i]').forEach(e=>e.src=`img/${e.dataset.i}${u}.webp`);all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+const pair=x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`,li=x=>`<li>${x}</li>`;$('#facts').innerHTML=t.facts.map(x=>`<div>${pair(x)}</div>`).join('');$('#steps').innerHTML=t.steps.map(x=>`<li><div>${pair(x)}</div></li>`).join('');$('#more').innerHTML=t.more.map(li).join('');$('#safe').innerHTML=t.safe.map(li).join('');$('#warn').innerHTML=t.warn.map(li).join('');
+$('#sheets').innerHTML=t.sheets.map(x=>`<figure><img src="img/${x[0]}${u}.webp" width="900" height="1272" loading="lazy" alt="${x[1]}"><figcaption>${x[1]}</figcaption></figure>`).join('');$('#qa').innerHTML=t.qa.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('#contact').innerHTML=CONTACT.tg?`<a class="btn main" href="https://t.me/${CONTACT.tg}">${t.write}</a>`:`<p class="note">${t.soon}</p>`;show(K);try{localStorage.lang=l}catch(e){}};
+all('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));all('a[download]').forEach(a=>a.addEventListener('click',()=>{$('.warn').open=true}));
+let l='ru';try{l=localStorage.lang||(navigator.language.startsWith('uz')?'uz':'ru')}catch(e){}set(T[l]?l:'ru');
+}
+</script>
+</body>
+</html>
