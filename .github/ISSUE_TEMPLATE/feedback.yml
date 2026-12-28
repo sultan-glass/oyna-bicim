@@ -1,0 +1,31 @@
+name: Отзыв, предложение или ошибка / Fikr, taklif yoki xato
+description: Напишите, что понравилось, чего не хватает или что сломалось
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Это сообщение видят все. Не пишите здесь ключ, код компьютера, телефоны и имена клиентов. О ключе и цене: [лично в Telegram](https://t.me/oyna_bicim?direct).
+
+        Bu xabarni hamma köradi. Kalit, kompyuter kodi va mijozlar telefonini yozmang. Kalit va narx haqida: [Telegramda şaxsiy](https://t.me/oyna_bicim?direct).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: О чём сообщение / Nima haqida
+      options:
+        - Отзыв / Fikr
+        - Предложение / Taklif
+        - Ошибка / Xato
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Сообщение / Xabar
+      description: Для ошибки напишите, что вы нажали и что получилось. Снимок экрана можно перетащить сюда. / Xato bölsa, nimani bosganingizni va nima bölganini yozing.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы / Dastur versiyasi
+      placeholder: 1.2.23
